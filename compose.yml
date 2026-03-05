@@ -1,0 +1,17 @@
+services:
+  bakong-api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: lunch-bakong-api
+    ports:
+      - "8082:8080" # Bakong API port
+    environment:
+      - BAKONG_BASE_URL=${BAKONG_BASE_URL:-https://api-bakong.nbc.gov.kh/v1}
+    volumes:
+      # Persist token file so renew-token updates survive restarts
+      - bakong-token:/app
+    restart: always
+
+volumes:
+  bakong-token:

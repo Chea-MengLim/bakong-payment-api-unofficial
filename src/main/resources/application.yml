@@ -1,0 +1,27 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: category-service
+    
+  config:
+    import: "optional:file:.env.local[.properties],optional:file:.env[.properties]"
+
+  jpa:
+    open-in-view: false
+    show-sql: true
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        format_sql: true
+
+logging:
+  level:
+    org.hibernate.orm.connections.pooling: warn
+
+bakong:
+  base-url: ${BAKONG_BASE_URL:https://api-bakong.nbc.gov.kh/v1}
+  # Token is read from bakong_api_token.json (classpath:static/ or file in working directory).
+  # When you renew via POST /api/v1/renew_token, the new token is saved to bakong_api_token.json in the working directory.
